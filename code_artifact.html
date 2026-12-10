@@ -1,0 +1,1458 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>小宇宙牙醫｜韓國釜山員工旅遊導覽手冊</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Sans TC & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans TC"', '"Inter"', 'sans-serif'],
+          },
+          colors: {
+            busan: {
+              ocean: '#0284c7',
+              navy: '#0f172a',
+              sand: '#fdfbf7',
+              warm: '#f7f3eb',
+              coral: '#f97316',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* 隱藏橫向捲軸但保留手機觸控滑動 */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* 分頁切換淡入動畫 */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .tab-panel-active {
+      animation: fadeSlideUp 0.25s ease-out forwards;
+    }
+    /* 列印時顯示所有區塊並隱藏互動控制鈕 */
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      .tab-panel {
+        display: block !important;
+        margin-bottom: 2rem;
+      }
+      body {
+        background: #ffffff !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-busan-sand text-slate-800 antialiased selection:bg-sky-200 selection:text-slate-900 min-h-screen flex flex-col">
+
+  <!-- Toast 通知提示框（複製韓文名稱／關鍵字時顯示） -->
+  <div id="toast" role="status" aria-live="polite" class="no-print fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-3">
+    <div class="bg-slate-900/95 text-white px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-2.5 text-sm font-medium backdrop-blur-md border border-slate-700 max-w-[92vw]">
+      <span class="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xs font-bold shrink-0">✓</span>
+      <span id="toast-message" class="truncate">已複製韓文名稱！</span>
+    </div>
+  </div>
+
+  <!-- 頂部 Hero 橫幅 -->
+  <header class="relative overflow-hidden bg-gradient-to-br from-[#0f172a] via-[#0c4a6e] to-[#0284c7] text-white pt-7 pb-9 px-4 sm:px-6 lg:px-8">
+    <!-- 裝飾光暈 -->
+    <div class="absolute -top-20 -right-20 w-64 h-64 rounded-full bg-sky-400/20 blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-24 -left-16 w-64 h-64 rounded-full bg-orange-400/15 blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-5xl mx-auto relative z-10">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <span class="inline-flex items-center gap-1.5 bg-white/15 backdrop-blur-sm border border-white/20 text-sky-100 text-xs sm:text-sm font-medium px-3 py-1 rounded-full">
+          🦷 小宇宙牙醫診所｜員工旅遊專屬手冊
+        </span>
+        <button onclick="window.print()" class="no-print inline-flex items-center gap-1.5 bg-white/10 hover:bg-white/20 active:bg-white/25 text-white text-xs font-medium px-3 py-1.5 rounded-xl border border-white/20 transition cursor-pointer">
+          🖨️ 列印 / 存成 PDF
+        </button>
+      </div>
+
+      <h1 class="text-2xl sm:text-4xl font-bold tracking-tight leading-snug">
+        🇰🇷 小宇宙牙醫｜韓國釜山員工旅遊導覽手冊
+      </h1>
+      <p class="text-sky-100 text-sm sm:text-base mt-1.5 font-medium">
+        2027年5月中下旬・5天4夜全自由行・連住海雲台
+      </p>
+
+      <!-- 行程核心資訊條 -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mt-5 text-xs sm:text-sm">
+        <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-3 flex items-center gap-3">
+          <span class="text-xl shrink-0">🏨</span>
+          <div>
+            <div class="text-sky-200 text-xs">住宿安排（連住 4 晚不換飯店）</div>
+            <div class="font-semibold text-white">海雲台海景公寓式酒店</div>
+          </div>
+        </div>
+        <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-3 flex items-center gap-3">
+          <span class="text-xl shrink-0">🚌</span>
+          <div>
+            <div class="text-sky-200 text-xs">交通與行李</div>
+            <div class="font-semibold text-white">機場來回接送 ＋ T-money（回程20kg）</div>
+          </div>
+        </div>
+        <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-3 flex items-center gap-3">
+          <span class="text-xl shrink-0">🎫</span>
+          <div>
+            <div class="text-sky-200 text-xs">自由行探索</div>
+            <div class="font-semibold text-white">Visit Busan Pass & 必備 App 指南</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 置頂黏性 4 大分頁導覽列 -->
+  <nav id="sticky-nav" class="no-print sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-5xl mx-auto px-2 sm:px-6">
+      <div class="flex items-center justify-between sm:justify-start gap-1.5 sm:gap-2 py-2 overflow-x-auto no-scrollbar" role="tablist">
+        <button
+          onclick="switchTab('faq')"
+          id="tab-btn-faq"
+          role="tab"
+          aria-selected="true"
+          class="tab-btn shrink-0 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer bg-[#0284c7] text-white shadow-sm"
+        >
+          📋 行前須知 FAQ
+        </button>
+        <button
+          onclick="switchTab('pass')"
+          id="tab-btn-pass"
+          role="tab"
+          aria-selected="false"
+          class="tab-btn shrink-0 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer text-slate-600 hover:bg-slate-100"
+        >
+          🎫 Visit Busan Pass 景點
+        </button>
+        <button
+          onclick="switchTab('apps')"
+          id="tab-btn-apps"
+          role="tab"
+          aria-selected="false"
+          class="tab-btn shrink-0 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer text-slate-600 hover:bg-slate-100"
+        >
+          📱 必裝 App 懶人包
+        </button>
+        <button
+          onclick="switchTab('routes')"
+          id="tab-btn-routes"
+          role="tab"
+          aria-selected="false"
+          class="tab-btn shrink-0 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer text-slate-600 hover:bg-slate-100"
+        >
+          🗺️ 推薦順路路線
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 主要內容容器 -->
+  <main id="main-content" class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- ========================================================= -->
+    <!-- TAB 1: 行前須知 FAQ（含專屬 SVG 示意圖與分類篩選）            -->
+    <!-- ========================================================= -->
+    <section id="panel-faq" class="tab-panel tab-panel-active space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-sky-600">PRE-TRIP FAQ & VISUAL GUIDES</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-0.5">📋 韓國釜山旅遊｜行前須知與圖解提醒</h2>
+          <p class="text-sm text-slate-600 mt-1">出發前必看！特別整理韓國凹陷式圓形插座、T-money 刷卡與 5 月釜山穿衣圖解。</p>
+        </div>
+      </div>
+
+      <!-- 分類篩選膠囊列 -->
+      <div class="no-print flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+        <button onclick="filterFaq('all')" data-faq-cat="all" class="faq-cat-btn shrink-0 px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold bg-slate-900 text-white shadow-xs transition cursor-pointer">
+          全部須知 (7)
+        </button>
+        <button onclick="filterFaq('power')" data-faq-cat="power" class="faq-cat-btn shrink-0 px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition cursor-pointer">
+          🔌 電壓插座
+        </button>
+        <button onclick="filterFaq('entry')" data-faq-cat="entry" class="faq-cat-btn shrink-0 px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition cursor-pointer">
+          🛂 入境退稅
+        </button>
+        <button onclick="filterFaq('transit')" data-faq-cat="transit" class="faq-cat-btn shrink-0 px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition cursor-pointer">
+          🚇 交通禮儀
+        </button>
+        <button onclick="filterFaq('life')" data-faq-cat="life" class="faq-cat-btn shrink-0 px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition cursor-pointer">
+          🥢 飲食生活
+        </button>
+        <button onclick="filterFaq('weather')" data-faq-cat="weather" class="faq-cat-btn shrink-0 px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition cursor-pointer">
+          🧥 天氣行李
+        </button>
+      </div>
+
+      <!-- 1. 電壓與插頭規格卡片（重點警示 + 專屬 SVG 示意圖） -->
+      <article data-faq-item="power" class="faq-card bg-white rounded-3xl border-2 border-amber-300 shadow-sm overflow-hidden">
+        <div class="bg-gradient-to-r from-amber-500 to-orange-500 text-white px-5 py-3.5 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="text-xl">🔌</span>
+            <h3 class="font-bold text-base sm:text-lg">1. 電壓 220V 與「凹陷式圓形插座」重要提醒</h3>
+          </div>
+          <span class="bg-white/20 text-white text-xs font-bold px-2.5 py-1 rounded-full shrink-0">出發必看</span>
+        </div>
+
+        <div class="p-5 sm:p-6 space-y-5">
+          <!-- 視覺 SVG 示意圖：凹陷式圓孔插座 vs 方形萬國頭卡住對比 -->
+          <div class="bg-slate-50 border border-slate-200/90 rounded-2xl p-4">
+            <div class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-3 text-center">
+              📐 韓國插座結構圖解：為什麼「方形萬國充電頭」插不進去？
+            </div>
+            <svg viewBox="0 0 680 235" class="w-full h-auto max-h-64 mx-auto" role="img" aria-label="韓國凹陷式圓形插座與萬國轉接頭對比圖">
+              <defs>
+                <filter id="cardShadow" x="-5%" y="-5%" width="110%" height="110%">
+                  <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+                </filter>
+              </defs>
+
+              <!-- 左側框：韓國牆面凹陷式圓孔插座 -->
+              <g transform="translate(15, 10)" filter="url(#cardShadow)">
+                <rect x="0" y="0" width="200" height="210" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+                <text x="100" y="26" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">韓國牆壁插座 (220V)</text>
+                <text x="100" y="43" text-anchor="middle" font-size="11" fill="#64748b">Type C / F 內凹圓形壁槽</text>
+
+                <!-- 內凹圓形外框 -->
+                <circle cx="100" cy="112" r="52" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
+                <circle cx="100" cy="112" r="44" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 2"/>
+                <!-- 接地金屬片上下 -->
+                <rect x="94" y="68" width="12" height="6" rx="2" fill="#94a3b8"/>
+                <rect x="94" y="150" width="12" height="6" rx="2" fill="#94a3b8"/>
+                <!-- 兩個圓形插孔 -->
+                <circle cx="82" cy="112" r="7.5" fill="#1e293b"/>
+                <circle cx="118" cy="112" r="7.5" fill="#1e293b"/>
+
+                <!-- 尺寸標示 -->
+                <line x1="56" y1="176" x2="144" y2="176" stroke="#0284c7" stroke-width="1.5"/>
+                <line x1="56" y1="171" x2="56" y2="181" stroke="#0284c7" stroke-width="1.5"/>
+                <line x1="144" y1="171" x2="144" y2="181" stroke="#0284c7" stroke-width="1.5"/>
+                <text x="100" y="195" text-anchor="middle" font-size="11" font-weight="700" fill="#0284c7">凹槽深約 1.5cm（僅容圓柱）</text>
+              </g>
+
+              <!-- 中間框：NG 方形萬國轉接頭 -->
+              <g transform="translate(240, 10)" filter="url(#cardShadow)">
+                <rect x="0" y="0" width="200" height="210" rx="16" fill="#fff1f2" stroke="#fda4af" stroke-width="1.5"/>
+                <rect x="64" y="10" width="72" height="22" rx="11" fill="#e11d48"/>
+                <text x="100" y="25" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">❌ NG 無法使用</text>
+                <text x="100" y="48" text-anchor="middle" font-size="12" font-weight="700" fill="#9f1239">非圓形／方形萬國頭</text>
+
+                <!-- 模擬圓槽與方形外殼衝突 -->
+                <circle cx="100" cy="114" r="44" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 3"/>
+                <rect x="64" y="78" width="72" height="72" rx="10" fill="#ffffff" stroke="#e11d48" stroke-width="2.5"/>
+                <circle cx="84" cy="114" r="6" fill="#64748b"/>
+                <circle cx="116" cy="114" r="6" fill="#64748b"/>
+                <!-- 四角卡住紅圈標記 -->
+                <circle cx="66" cy="80" r="6" fill="#e11d48"/>
+                <circle cx="134" cy="80" r="6" fill="#e11d48"/>
+                <circle cx="66" cy="148" r="6" fill="#e11d48"/>
+                <circle cx="134" cy="148" r="6" fill="#e11d48"/>
+
+                <text x="100" y="176" text-anchor="middle" font-size="11" font-weight="700" fill="#be123c">方形外殼會被圓形凹槽卡住</text>
+                <text x="100" y="193" text-anchor="middle" font-size="11" fill="#9f1239">插針碰不到底部通電孔！</text>
+              </g>
+
+              <!-- 右側框：OK 韓國專用圓柱轉接頭 -->
+              <g transform="translate(465, 10)" filter="url(#cardShadow)">
+                <rect x="0" y="0" width="200" height="210" rx="16" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.5"/>
+                <rect x="64" y="10" width="72" height="22" rx="11" fill="#059669"/>
+                <text x="100" y="25" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">✅ OK 正確規格</text>
+                <text x="100" y="48" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">韓國專用圓柱轉接頭</text>
+
+                <!-- 圓柱頭完美契合圓槽 -->
+                <circle cx="100" cy="114" r="44" fill="#d1fae5" stroke="#10b981" stroke-width="1.5"/>
+                <circle cx="100" cy="114" r="35" fill="#ffffff" stroke="#059669" stroke-width="2.5"/>
+                <circle cx="84" cy="114" r="6.5" fill="#065f46"/>
+                <circle cx="116" cy="114" r="6.5" fill="#065f46"/>
+
+                <text x="100" y="176" text-anchor="middle" font-size="11" font-weight="700" fill="#047857">前段為圓柱形（直徑約 3.6cm）</text>
+                <text x="100" y="193" text-anchor="middle" font-size="11" fill="#065f46">可完整深入韓國凹陷插座！</text>
+              </g>
+            </svg>
+          </div>
+
+          <!-- 文字重點列表 -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-slate-700 leading-relaxed">
+            <div class="bg-rose-50/80 border border-rose-200 rounded-2xl p-4">
+              <div class="font-bold text-rose-800 mb-1.5">⚠️ 非圓形「萬國充電頭」無法使用！</div>
+              <p>
+                韓國牆面插座多為<strong>內凹圓形設計（Type C / Type F，俗稱豬鼻子插座）</strong>。一般常見的方塊型多國萬國轉接頭，因外殼是方形或體積過大，<strong>會直接卡在圓形凹槽外緣無法插到底</strong>。請務必自備<strong>前端為圓柱形的「韓國專用轉接頭」</strong>（圓針粗細 4.8mm 最穩固）。
+              </p>
+            </div>
+            <div class="bg-sky-50/80 border border-sky-200 rounded-2xl p-4">
+              <div class="font-bold text-sky-900 mb-1.5">⚡ 220V 電壓與電器安全檢查</div>
+              <ul class="space-y-1.5">
+                <li>• <strong>可直接加轉接頭使用</strong>：手機、行動電源、相機、筆電充電器，只要插頭本體印有 <code class="bg-white px-1.5 py-0.5 rounded border border-sky-200 text-xs font-bold">INPUT: 100-240V</code> 即可直接用。</li>
+                <li>• <strong>嚴禁直接插 220V</strong>：台灣帶去的<strong>吹風機、離子夾、電捲棒</strong>若僅支援 <code class="bg-white px-1.5 py-0.5 rounded border border-sky-200 text-xs font-bold">110V</code>，插上會直接燒毀！請使用飯店吹風機或自備國際電壓整髮器。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2. 交通與 T-money 刷卡圖解 -->
+      <article data-faq-item="transit" class="faq-card bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="bg-slate-900 text-white px-5 py-3.5 flex items-center gap-2">
+          <span class="text-xl">🚇</span>
+          <h3 class="font-bold text-base sm:text-lg">2. T-money 交通卡刷卡規則與釜山搭車禮儀</h3>
+        </div>
+
+        <div class="p-5 sm:p-6 space-y-5">
+          <!-- SVG 示意圖：T-money 上下車刷卡流程 -->
+          <div class="bg-sky-50/60 border border-sky-200/80 rounded-2xl p-4">
+            <div class="text-xs font-bold text-sky-800 uppercase tracking-wider mb-3 text-center">
+              💳 T-money 搭地鐵／公車流程圖解（記得上下車都要刷！）
+            </div>
+            <svg viewBox="0 0 680 150" class="w-full h-auto max-h-44 mx-auto" role="img" aria-label="T-money 上車與下車皆需刷卡示意圖">
+              <!-- Step 1 -->
+              <g transform="translate(15, 12)">
+                <rect x="0" y="0" width="185" height="125" rx="14" fill="#ffffff" stroke="#0284c7" stroke-width="2"/>
+                <circle cx="30" cy="28" r="14" fill="#0284c7"/>
+                <text x="30" y="33" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">1</text>
+                <text x="54" y="33" font-size="14" font-weight="700" fill="#0f172a">上車 / 進站刷卡</text>
+                <text x="92" y="64" text-anchor="middle" font-size="24">📲 💳</text>
+                <text x="92" y="90" text-anchor="middle" font-size="11.5" font-weight="600" fill="#334155">前門上車感應讀卡機</text>
+                <text x="92" y="108" text-anchor="middle" font-size="11" fill="#0284c7">聽到「嗶」一聲即扣基本車資</text>
+              </g>
+
+              <!-- Arrow 1 -->
+              <path d="M210 74 L238 74" stroke="#0284c7" stroke-width="3" stroke-linecap="round"/>
+              <polygon points="238,68 248,74 238,80" fill="#0284c7"/>
+
+              <!-- Step 2 -->
+              <g transform="translate(255, 12)">
+                <rect x="0" y="0" width="170" height="125" rx="14" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+                <circle cx="28" cy="28" r="14" fill="#475569"/>
+                <text x="28" y="33" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">2</text>
+                <text x="50" y="33" font-size="14" font-weight="700" fill="#0f172a">乘車與按鈴</text>
+                <text x="85" y="64" text-anchor="middle" font-size="24">🚌 🔔</text>
+                <text x="85" y="90" text-anchor="middle" font-size="11.5" font-weight="600" fill="#334155">搭公車快到站務必按鈴</text>
+                <text x="85" y="108" text-anchor="middle" font-size="11" fill="#64748b">無人按鈴司機可能會過站不停</text>
+              </g>
+
+              <!-- Arrow 2 -->
+              <path d="M435 74 L463 74" stroke="#f97316" stroke-width="3" stroke-linecap="round"/>
+              <polygon points="463,68 473,74 463,80" fill="#f97316"/>
+
+              <!-- Step 3 -->
+              <g transform="translate(480, 12)">
+                <rect x="0" y="0" width="185" height="125" rx="14" fill="#fff7ed" stroke="#f97316" stroke-width="2"/>
+                <circle cx="30" cy="28" r="14" fill="#f97316"/>
+                <text x="30" y="33" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">3</text>
+                <text x="52" y="33" font-size="14" font-weight="700" fill="#9a3412">下車必刷卡！</text>
+                <text x="92" y="64" text-anchor="middle" font-size="24">🚪 💳</text>
+                <text x="92" y="90" text-anchor="middle" font-size="11.5" font-weight="700" fill="#c2410c">後門下車再刷一次卡</text>
+                <text x="92" y="108" text-anchor="middle" font-size="11" fill="#7c2d12">享 30 分鐘內公車/地鐵轉乘優惠</text>
+              </g>
+            </svg>
+          </div>
+
+          <ul class="space-y-2.5 text-sm text-slate-700 leading-relaxed">
+            <li>• <strong>T-money 儲值方式</strong>：超商（CU、GS25、7-Eleven）或地鐵站儲值機皆可加值，<strong>目前儲值仍以「韓元現金」為主</strong>，建議身上隨時留 1～2 萬韓元零鈔備用。</li>
+            <li>• <strong>博愛座禮儀（노약자석）</strong>：地鐵車廂兩端設有長者、孕婦與身障者專用博愛座，韓國文化對此非常重視，即使車廂擁擠也建議避開不坐。</li>
+            <li>• <strong>計程車叫車 App</strong>：若 3～4 人分攤搭計程車，可直接用手機裡的 <strong>Uber（在韓國即 UT 計程車）</strong>或 <strong>Kakao T</strong> 叫車，綁定信用卡自動扣款且不用跟司機口頭報路。</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 3. 5月釜山天氣與穿衣圖解 -->
+      <article data-faq-item="weather" class="faq-card bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="bg-gradient-to-r from-sky-700 to-teal-600 text-white px-5 py-3.5 flex items-center gap-2">
+          <span class="text-xl">🧥</span>
+          <h3 class="font-bold text-base sm:text-lg">3. 5 月中下旬釜山天氣與「洋蔥式穿衣」圖解</h3>
+        </div>
+
+        <div class="p-5 sm:p-6 space-y-5">
+          <!-- SVG 示意圖：釜山 5 月日夜溫差與穿搭 -->
+          <div class="bg-teal-50/50 border border-teal-200/80 rounded-2xl p-4">
+            <div class="text-xs font-bold text-teal-800 uppercase tracking-wider mb-3 text-center">
+              🌤️ 5 月中下旬海雲台氣候：白天溫暖舒適、海邊入夜偏涼
+            </div>
+            <svg viewBox="0 0 680 155" class="w-full h-auto max-h-44 mx-auto" role="img" aria-label="釜山五月白天與夜晚溫差穿衣建議圖">
+              <!-- 白天卡片 -->
+              <g transform="translate(15, 10)">
+                <rect x="0" y="0" width="315" height="135" rx="16" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.5"/>
+                <text x="24" y="34" font-size="26">☀️</text>
+                <text x="60" y="30" font-size="14" font-weight="700" fill="#92400e">白天時段（10:00 – 17:00）</text>
+                <text x="60" y="48" font-size="12" font-weight="700" fill="#d97706">約 20°C ～ 24°C｜晴朗微風</text>
+                <line x1="20" y1="62" x2="295" y2="62" stroke="#fde68a" stroke-width="1"/>
+                <text x="24" y="86" font-size="12.5" font-weight="600" fill="#334155">👕 建議穿搭：短袖上衣、薄長袖 T 恤</text>
+                <text x="24" y="108" font-size="12" fill="#64748b">👟 必備裝備：好走止滑運動鞋（坡道階梯多）</text>
+                <text x="24" y="124" font-size="11.5" fill="#b45309">🕶️ 海邊紫外線強，可帶太陽眼鏡與防曬</text>
+              </g>
+
+              <!-- 早晚卡片 -->
+              <g transform="translate(350, 10)">
+                <rect x="0" y="0" width="315" height="135" rx="16" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+                <text x="24" y="34" font-size="26">🌙</text>
+                <text x="60" y="30" font-size="14" font-weight="700" fill="#1e3a8a">清晨與入夜（海雲台海邊）</text>
+                <text x="60" y="48" font-size="12" font-weight="700" fill="#2563eb">約 14°C ～ 17°C｜海風吹拂有涼意</text>
+                <line x1="20" y1="62" x2="295" y2="62" stroke="#bfdbfe" stroke-width="1"/>
+                <text x="24" y="86" font-size="12.5" font-weight="600" fill="#334155">🧥 建議穿搭：防風薄外套、針織衫、襯衫</text>
+                <text x="24" y="108" font-size="12" fill="#64748b">🌊 晚上在海雲台散步或搭遊艇時溫差明顯</text>
+                <text x="24" y="124" font-size="11.5" fill="#1d4ed8">💡 採「洋蔥式穿法」方便進出室內外穿脫</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </article>
+
+      <!-- 4. 護照、入境申報與海關禁帶品 -->
+      <article data-faq-item="entry" class="faq-card bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-3">
+        <div class="flex items-center gap-2.5">
+          <span class="w-9 h-9 rounded-2xl bg-indigo-100 text-indigo-700 flex items-center justify-center text-lg shrink-0">🛂</span>
+          <h3 class="font-bold text-base sm:text-lg text-slate-900">4. 護照效期、入境申報與海關違禁品</h3>
+        </div>
+        <ul class="space-y-2.5 text-sm text-slate-700 leading-relaxed pl-1">
+          <li>• <strong>護照效期</strong>：出發當日需確保護照剩餘有效期限在 <strong>6 個月以上</strong>。</li>
+          <li>• <strong>免簽與入境卡</strong>：台灣旅客赴韓觀光享免簽證待遇（出發前會由旅行社統一確認最新免 K-ETA 規定）；填寫電子入境申報或紙本入境卡時，請準備好<strong>海雲台住宿飯店的英文名稱、地址與電話</strong>。</li>
+          <li>• <strong class="text-rose-700">嚴禁攜帶肉類製品</strong>：<strong>肉乾、肉鬆、火腿三明治、含肉塊調理包／泡麵</strong>等一律禁止帶入韓國海關，違者最高可處 1,000 萬韓元罰款；新鮮水果與種子亦不可攜帶。</li>
+        </ul>
+      </article>
+
+      <!-- 5. 換匯、刷卡與退稅規定 -->
+      <article data-faq-item="entry" class="faq-card bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-3">
+        <div class="flex items-center gap-2.5">
+          <span class="w-9 h-9 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg shrink-0">💳</span>
+          <h3 class="font-bold text-base sm:text-lg text-slate-900">5. 換匯建議、刷卡習慣與退稅（Tax Free）</h3>
+        </div>
+        <ul class="space-y-2.5 text-sm text-slate-700 leading-relaxed pl-1">
+          <li>• <strong>刷卡為主、現金為輔</strong>：韓國無現金支付極普及，餐廳、咖啡廳、超商與百貨刷<strong>實體信用卡或 Apple Pay</strong> 最方便（建議帶海外回饋 2.5%～3% 以上信用卡）。</li>
+          <li>• <strong>韓元現金用途</strong>：僅需準備少量韓元用於 <strong>T-money 加值</strong>、市場小吃或路邊攤；可先在台灣換少量備用，或到釜山西面、南浦洞民間換錢所兌換。</li>
+          <li>• <strong>退稅門檻 15,000 韓元</strong>：在貼有 <code class="bg-slate-100 px-1.5 py-0.5 rounded text-xs font-bold">Tax Free</code> 標誌的店家單筆滿 <strong>15,000 韓元</strong>，結帳時出示<strong>護照正本</strong>即可辦理（Olive Young 與大型百貨多可直接現場扣稅結帳；其餘領取退稅單於金海機場離境前退稅）。</li>
+        </ul>
+      </article>
+
+      <!-- 6. 飲食文化與生活習慣 -->
+      <article data-faq-item="life" class="faq-card bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-3">
+        <div class="flex items-center gap-2.5">
+          <span class="w-9 h-9 rounded-2xl bg-orange-100 text-orange-700 flex items-center justify-center text-lg shrink-0">🥢</span>
+          <h3 class="font-bold text-base sm:text-lg text-slate-900">6. 韓國餐廳點餐與日常文化提醒</h3>
+        </div>
+        <ul class="space-y-2.5 text-sm text-slate-700 leading-relaxed pl-1">
+          <li>• <strong>同品項 2 人份起跳</strong>：許多韓國烤肉店、部隊鍋、辣炒雞排規定<strong>「同種主餐至少點 2 份」</strong>，自由行分組吃飯建議 <strong>2～4 人同行</strong>最好點餐。</li>
+          <li>• <strong>餐具與冰水自助</strong>：一般食堂的<strong>扁筷、長湯匙與衛生紙</strong>通常收在餐桌側邊抽屜裡，冰開水則在飲水機自取；小菜吃完多可免費請店員續加。</li>
+          <li>• <strong>咖啡廳低消一杯飲料</strong>：韓國咖啡廳普遍規定<strong>每人至少點一杯飲品（1인 1음료）</strong>，不可多人只點一份甜點共坐。</li>
+          <li>• <strong>垃圾桶較少</strong>：韓國街頭垃圾桶不多，手搖杯或包裝袋建議先帶回飯店或便利商店丟棄；公廁衛生紙大多可直接丟入馬桶（除非門上有特別標示）。</li>
+        </ul>
+      </article>
+
+      <!-- 7. 行李與飛行安全（回程 20kg 托運） -->
+      <article data-faq-item="weather" class="faq-card bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-3">
+        <div class="flex items-center gap-2.5">
+          <span class="w-9 h-9 rounded-2xl bg-sky-100 text-sky-700 flex items-center justify-center text-lg shrink-0">🧳</span>
+          <h3 class="font-bold text-base sm:text-lg text-slate-900">7. 飛行安全與行李托運提醒（回程 20 kg）</h3>
+        </div>
+        <ul class="space-y-2.5 text-sm text-slate-700 leading-relaxed pl-1">
+          <li>• <strong>行動電源嚴禁托運</strong>：<strong>行動電源、備用鋰電池、相機電池、電子菸</strong>必須隨身帶上飛機；依韓籍航空最新安檢規定，行動電源需<strong>單獨放入夾鏈袋或絕緣保護</strong>並隨身保管，不可放入頭頂上方置物櫃。</li>
+          <li>• <strong>液體與保養品超過 100ml 需托運</strong>：瓶裝水、化妝水、乳液、髮膠、防曬噴霧或泡菜醬料一律放入托運行李；本次團體回程托運上限為 <strong>20 kg</strong>，血拼採購時記得留意總重。</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 2: Visit Busan Pass 合作景點總覽（全部 27 個景點）       -->
+    <!-- ========================================================= -->
+    <section id="panel-pass" class="tab-panel hidden space-y-6">
+      <!-- 頂部公告提醒橫幅 -->
+      <div class="bg-gradient-to-r from-sky-900 to-sky-700 text-white rounded-3xl p-5 sm:p-6 shadow-sm space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <span class="inline-block bg-white/15 text-sky-100 text-xs font-bold px-2.5 py-0.5 rounded-full mb-1">PASS ATTRACTIONS GUIDE</span>
+            <h2 class="text-xl sm:text-2xl font-bold">🎫 Visit Busan Pass 合作景點總覽 (27)</h2>
+          </div>
+          <a href="https://www.visitbusanpass.com/attractions" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center justify-center gap-1.5 bg-white text-sky-900 hover:bg-sky-50 text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl shadow-xs transition shrink-0">
+            <span>🌐 官網景點總覽頁</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs sm:text-sm text-sky-100 pt-1">
+          <div class="bg-white/10 rounded-xl p-3 border border-white/15">
+            ⚠️ <strong>使用提醒</strong>：電子版 Pass 僅供景點入場／換票，<strong>搭地鐵與公車請刷 T-money 卡</strong>。
+          </div>
+          <div class="bg-white/10 rounded-xl p-3 border border-white/15">
+            🚂 <strong>海岸列車提醒</strong>：Pass 含海雲台藍線公園<strong>海岸列車</strong>全站券，<strong>不含天空膠囊列車</strong>。
+          </div>
+        </div>
+      </div>
+
+      <!-- 搜尋與篩選控制面板 -->
+      <div class="no-print bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm space-y-4">
+        <!-- 關鍵字搜尋框 -->
+        <div class="relative">
+          <span class="absolute inset-y-0 left-3.5 flex items-center text-slate-400 pointer-events-none">🔍</span>
+          <input
+            type="text"
+            id="pass-search-input"
+            placeholder="輸入中文、韓文或區域搜尋（例如：海雲台、汗蒸幕、纜車、롯데）..."
+            class="w-full pl-10 pr-24 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:bg-white transition"
+          />
+          <button
+            id="pass-clear-btn"
+            onclick="resetPassFilters()"
+            class="hidden absolute inset-y-1.5 right-2 px-3 bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold rounded-lg transition cursor-pointer"
+          >
+            清除篩選
+          </button>
+        </div>
+
+        <!-- 分組篩選膠囊 -->
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-bold text-slate-500 mr-1">通行證分組：</span>
+          <button onclick="setPassGroup('ALL')" data-pass-group="ALL" class="pass-group-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer bg-slate-900 text-white shadow-xs">
+            全部 (27)
+          </button>
+          <button onclick="setPassGroup('A')" data-pass-group="A" class="pass-group-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer bg-purple-50 text-purple-700 border border-purple-200 hover:bg-purple-100">
+            🟣 Group A 紫色組 (10)
+          </button>
+          <button onclick="setPassGroup('B')" data-pass-group="B" class="pass-group-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100">
+            🔵 Group B 藍色組 (17)
+          </button>
+        </div>
+
+        <!-- 區域篩選膠囊（手機可橫向滑動） -->
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+          <span class="text-xs font-bold text-slate-500 shrink-0 mr-1">景點區域：</span>
+          <div id="pass-area-pills" class="flex items-center gap-1.5 shrink-0">
+            <!-- 由 JS 動態生成 -->
+          </div>
+        </div>
+      </div>
+
+      <!-- 顯示數量提示 -->
+      <div class="flex items-center justify-between text-xs sm:text-sm text-slate-600 px-1">
+        <span>點擊「複製韓文」可一鍵複製名稱貼進 NAVER Map App 搜尋</span>
+        <span class="font-bold text-sky-700 bg-sky-50 border border-sky-200 px-3 py-1 rounded-xl">
+          共 <span id="pass-count">27</span> 個景點
+        </span>
+      </div>
+
+      <!-- 景點卡片網格 -->
+      <div id="pass-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- 由 JS 動態生成 -->
+      </div>
+
+      <!-- 無搜尋結果提示 -->
+      <div id="pass-empty" class="hidden bg-white rounded-2xl p-10 text-center border border-slate-200">
+        <div class="text-4xl mb-2">🌊</div>
+        <h3 class="text-base font-bold text-slate-800">找不到符合條件的景點</h3>
+        <p class="text-sm text-slate-500 mt-1 mb-4">試試看清除關鍵字，或切換其他分組與區域篩選！</p>
+        <button onclick="resetPassFilters()" class="px-4 py-2 bg-sky-600 hover:bg-sky-700 text-white text-sm font-bold rounded-xl transition cursor-pointer">
+          顯示全部 27 個景點
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 3: 必裝 App 懶人包                                      -->
+    <!-- ========================================================= -->
+    <section id="panel-apps" class="tab-panel hidden space-y-6">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-sky-600">ESSENTIAL KOREAN APPS</span>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-0.5">📱 韓國自由行必備 App 懶人包</h2>
+        <p class="text-sm text-slate-600 mt-1">建議出發前先在台灣下載完成；iPhone 同仁可直接點擊按鈕複製 App Store 搜尋關鍵字。</p>
+      </div>
+
+      <div id="apps-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- 由 JS 動態生成 -->
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 4: 推薦順路路線                                        -->
+    <!-- ========================================================= -->
+    <section id="panel-routes" class="tab-panel hidden space-y-6">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-sky-600">CURATED DAY ROUTES</span>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-0.5">🗺️ 自由行推薦順路路線（從海雲台出發）</h2>
+        <p class="text-sm text-slate-600 mt-1">依照地理位置搭配的三條經典一日路線，可直接複製韓文站名或點開 NAVER Map 出發！</p>
+      </div>
+
+      <div id="routes-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <!-- 由 JS 動態生成 -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 頁尾 -->
+  <footer class="bg-slate-900 text-slate-400 text-xs sm:text-sm py-8 px-4 mt-12">
+    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <div>
+        <div class="text-white font-bold">🦷 小宇宙牙醫診所｜韓國釜山員工旅遊隨身導覽手冊</div>
+        <p class="mt-1 text-slate-400">2027年5月中下旬・5天4夜全自由行・連住海雲台（景點營運時間以官網公告為準）</p>
+      </div>
+      <button onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" class="no-print inline-flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 px-4 py-2 rounded-xl transition cursor-pointer">
+        ↑ 回到頂部
+      </button>
+    </div>
+  </footer>
+
+  <!-- JavaScript 資料與互動邏輯 -->
+  <script>
+    // =========================================================
+    // 1. Visit Busan Pass 全部 27 個合作景點資料
+    // =========================================================
+    const attractionsData = [
+      // Group A (紫色組 - 10個)
+      {
+        id: 1,
+        group: "A",
+        nameZh: "BUSAN X the SKY 展望台",
+        nameKo: "부산엑스더스카이",
+        area: "海雲台",
+        areaFilter: "海雲台",
+        hours: "10:00–21:00（最後售票／入場 20:30）",
+        note: "韓國第二高摩天大樓海景展望台",
+        naverUrl: "https://map.naver.com/v5/search/%EB%B6%80%EC%82%B0%EC%97%91%EC%8A%A4%EB%8D%94%EC%8A%A4%EC%B9%B4%EC%9D%B4"
+      },
+      {
+        id: 2,
+        group: "A",
+        nameZh: "SPA LAND Centum City",
+        nameKo: "스파랜드센텀시티",
+        area: "海雲台",
+        areaFilter: "海雲台",
+        hours: "09:00–22:00（最後入場 21:00）",
+        note: "新世界百貨內五星級豪華汗蒸幕",
+        naverUrl: "https://map.naver.com/v5/search/%EC%8A%A4%ED%8C%8C%EB%9E%9C%EB%93%9C%EC%84%BC%ED%85%80%EC%8B%9C%ED%8B%B0"
+      },
+      {
+        id: 3,
+        group: "A",
+        nameZh: "Club D Oasis Spa",
+        nameKo: "클럽디오아시스",
+        area: "海雲台",
+        areaFilter: "海雲台",
+        hours: "汗蒸幕／Spa 約 10:00–21:30；無邊際泳池 12:00–17:00（部分週二為清潔日，依官網公告）",
+        note: "海景戶外 Spa 與汗蒸幕（4小時，不含水上樂園）",
+        naverUrl: "https://map.naver.com/v5/search/%ED%81%B4%EB%9F%BD%EB%94%94%EC%98%A4%EC%95%84%EC%8B%9C%EC%8A%A4"
+      },
+      {
+        id: 4,
+        group: "A",
+        nameZh: "鑽石灣遊艇（Diamond Bay Yacht）",
+        nameKo: "다이아몬드베이",
+        area: "龍湖灣",
+        areaFilter: "南浦/松島/影島/甘川",
+        hours: "依固定航次時段開船（如日間 11:00–16:30、日落／夜景 18:30–21:30，依當日公告為準）",
+        note: "廣安大橋日景／夜景遊艇體驗（需依規定預約時段）",
+        naverUrl: "https://map.naver.com/v5/search/%EB%8B%A4%EC%9D%B4%EC%95%84%EB%AA%AC%EB%93%9C%EB%B2%A0%EC%9D%B4"
+      },
+      {
+        id: 5,
+        group: "A",
+        nameZh: "Hotel Aqua Palace Spa & Sauna",
+        nameKo: "호텔아쿠아펠리스",
+        area: "廣安里",
+        areaFilter: "海雲台",
+        hours: "以現場／官網當期公告為準",
+        note: "面海景觀溫泉與三溫暖",
+        naverUrl: "https://map.naver.com/v5/search/%ED%98%B8%ED%85%94%EC%95%84%EC%BF%A0%EC%95%84%ED%8E%A0%EB%A6%AC%EC%8A%A4"
+      },
+      {
+        id: 6,
+        group: "A",
+        nameZh: "釜山樂天世界冒險樂園",
+        nameKo: "롯데월드어드벤처부산",
+        area: "機張",
+        areaFilter: "機張",
+        hours: "約 10:00–19:00 或 10:00–21:00（依當日營運公告為準）",
+        note: "釜山最大戶外主題樂園（鄰近海東龍宮寺）",
+        naverUrl: "https://map.naver.com/v5/search/%EB%A1%AF%EB%8D%B0%EC%9B%94%EB%93%9C%EC%96%B4%EB%93%9C%EB%B2%A4%EC%B2%98%EB%B6%80%EC%82%B0"
+      },
+      {
+        id: 7,
+        group: "A",
+        nameZh: "Skyline Luge 釜山斜坡滑車",
+        nameKo: "스카이라인루지부산",
+        area: "機張",
+        areaFilter: "機張",
+        hours: "約 10:00–18:00 或 18:30（依當日／季節公告，閉館前 30–45 分鐘停止售票）",
+        note: "俯瞰海景的重力滑車（滑車 2 回或低空滑索擇一）",
+        naverUrl: "https://map.naver.com/v5/search/%EC%8A%A4%EC%B9%B4%EC%9D%B4%EB%9D%BC%EC%9D%B8%EB%A3%A8%EC%A7%80%EB%B6%80%EC%82%B0"
+      },
+      {
+        id: 8,
+        group: "A",
+        nameZh: "釜山城市觀光巴士（City Tour）",
+        nameKo: "부산시티투어버스",
+        area: "全市",
+        areaFilter: "海雲台",
+        hours: "依各路線班表與季節營運時間為準",
+        note: "紅線／綠線／藍線循環觀光巴士（可串聯多區景點）",
+        naverUrl: "https://map.naver.com/v5/search/%EB%B6%80%EC%82%B0%EC%8B%9C%ED%8B%B0%ED%88%AC%EC%96%B4%EB%B2%84%EC%8A%A4"
+      },
+      {
+        id: 9,
+        group: "A",
+        nameZh: "衝浪體驗（Surf Holic）",
+        nameKo: "서프홀릭",
+        area: "松亭／多大浦",
+        areaFilter: "海雲台",
+        hours: "依各分店與季節營業時間為準",
+        note: "衝浪板租借或基礎體驗（依分店與官網公告為準）",
+        naverUrl: "https://map.naver.com/v5/search/%EC%84%9C%ED%94%84%ED%99%80%EB%A6%AD"
+      },
+      {
+        id: 10,
+        group: "A",
+        nameZh: "大榮跆拳道（Daeyoung Taekwondo）",
+        nameKo: "대영태권도",
+        area: "釜山市區",
+        areaFilter: "西面",
+        hours: "依體驗課程預約時段為準",
+        note: "韓式跆拳道文化體驗課程",
+        naverUrl: "https://map.naver.com/v5/search/%EB%8C%80%EC%98%81%ED%83%9C%EA%B6%8C%EB%8F%84"
+      },
+
+      // Group B (藍色組 - 17個)
+      {
+        id: 11,
+        group: "B",
+        nameZh: "海雲台藍線公園海岸列車",
+        nameKo: "해운대블루라인파크",
+        area: "海雲台",
+        areaFilter: "海雲台",
+        hours: "依季節調整（5–6 月旺季海岸列車約 09:00–19:30 或至 20:30，依官網班次為準）",
+        note: "尾浦 ↔ 松亭全站券（不含天空膠囊列車）",
+        naverUrl: "https://map.naver.com/v5/search/%ED%95%B4%EC%9A%B4%EB%8C%80%EB%B8%94%EB%A3%A8%EB%9D%BC%EC%9D%B8%ED%8C%8C%ED%81%AC"
+      },
+      {
+        id: 12,
+        group: "B",
+        nameZh: "Museum 1",
+        nameKo: "뮤지엄원",
+        area: "海雲台",
+        areaFilter: "海雲台",
+        hours: "平日 10:00–19:00；週末／假日 10:00–20:00（閉館前 1 小時停止入場）",
+        note: "大型 LED 沉浸式當代藝術美術館",
+        naverUrl: "https://map.naver.com/v5/search/%EB%AE%A4%EC%A7%80%EC%97%84%EC%9B%90"
+      },
+      {
+        id: 13,
+        group: "B",
+        nameZh: "Brick Campus 釜山",
+        nameKo: "브릭캠퍼스 부산",
+        area: "機張",
+        areaFilter: "機張",
+        hours: "以現場／官網當期公告為準",
+        note: "樂高積木藝術主題展館",
+        naverUrl: "https://map.naver.com/v5/search/%EB%B8%8C%EB%A6%AD%EC%BA%A0%ED%8D%BC%EC%8A%A4%20%EB%B6%80%EC%82%B0"
+      },
+      {
+        id: 14,
+        group: "B",
+        nameZh: "九頭山竹林（Ahopsan Forest）",
+        nameKo: "아홉산숲",
+        area: "機張",
+        areaFilter: "機張",
+        hours: "以現場／官網當期公告為準",
+        note: "韓劇取景地，清幽竹林步道",
+        naverUrl: "https://map.naver.com/v5/search/%EC%95%84%ED%98%81%EC%82%B0%EC%88%B2"
+      },
+      {
+        id: 15,
+        group: "B",
+        nameZh: "國立釜山科學館",
+        nameKo: "국립부산과학관",
+        area: "機張",
+        areaFilter: "機張",
+        hours: "以現場／官網當期公告為準",
+        note: "互動式科學展覽館",
+        naverUrl: "https://map.naver.com/v5/search/%EA%B5%AD%EB%A6%BD%EB%B6%80%EC%82%B0%EA%B3%BC%ED%95%99%EA%B4%80"
+      },
+      {
+        id: 16,
+        group: "B",
+        nameZh: "Running Man 體驗館 釜山店",
+        nameKo: "런닝맨 부산",
+        area: "西面",
+        areaFilter: "西面",
+        hours: "每日 11:00–20:00（最後入場 19:00）",
+        note: "闖關集點室內互動樂園（位於三政塔）",
+        naverUrl: "https://map.naver.com/v5/search/%EB%9F%B0%EB%8B%9D%EB%A7%A8%20%EB%B6%80%EC%82%B0"
+      },
+      {
+        id: 17,
+        group: "B",
+        nameZh: "雷射槍競技場（Laser Arena）",
+        nameKo: "레이저아레나 부산",
+        area: "西面／松島",
+        areaFilter: "西面",
+        hours: "依各分店公告為準",
+        note: "室內雷射對戰遊戲（西面三政塔等分館）",
+        naverUrl: "https://map.naver.com/v5/search/%EB%A0%88%EC%9D%B4%EC%A0%80%EC%95%84%EB%A0%88%EB%82%98%20%EB%B6%80%EC%82%B0"
+      },
+      {
+        id: 18,
+        group: "B",
+        nameZh: "DIAegg 密室逃脫",
+        nameKo: "다이아에그 서면",
+        area: "西面",
+        areaFilter: "西面",
+        hours: "依場次預約與分店公告為準",
+        note: "實境解謎密室體驗",
+        naverUrl: "https://map.naver.com/v5/search/%EB%8B%A4%EC%9D%B4%EC%95%84%EC%97%90%EA%B7%B8%20%EC%84%9C%EB%A9%B4"
+      },
+      {
+        id: 19,
+        group: "B",
+        nameZh: "Flipbook Studio",
+        nameKo: "플립북스튜디오 부산",
+        area: "西面／甘川",
+        areaFilter: "西面",
+        hours: "依各分店公告為準",
+        note: "手翻書動態紀念冊拍攝體驗",
+        naverUrl: "https://map.naver.com/v5/search/%ED%94%8C%EB%A6%BD%EB%B6%81%EC%8A%A4%ED%8A%9C%EB%94%94%EC%98%A4%20%EB%B6%80%EC%82%B0"
+      },
+      {
+        id: 20,
+        group: "B",
+        nameZh: "松島海上纜車（Busan Air Cruise）",
+        nameKo: "부산 송도해상케이블카",
+        area: "松島",
+        areaFilter: "南浦/松島/影島/甘川",
+        hours: "3–6 月、9–11 月約 09:00–21:00（閉館前 30 分鐘停止售票）",
+        note: "跨海高空纜車往返（可加價升等水晶車廂）",
+        naverUrl: "https://map.naver.com/v5/search/%EB%B6%80%EC%82%B0%20%EC%86%A1%EB%8F%84%ED%95%B4%EC%83%81%EC%BC%80%EC%9D%B4%EB%B8%94%EC%B9%B4"
+      },
+      {
+        id: 21,
+        group: "B",
+        nameZh: "松島龍宮雲橋",
+        nameKo: "송도용궁구름다리",
+        area: "松島",
+        areaFilter: "南浦/松島/影島/甘川",
+        hours: "依季節與天候公告為準",
+        note: "連接岩南公園與東島的海上懸索天空步道",
+        naverUrl: "https://map.naver.com/v5/search/%EC%86%A1%EB%8F%84%EC%9A%A9%EA%B6%81%EA%B5%AC%EB%A6%84%EB%8B%A4%EB%A6%AC"
+      },
+      {
+        id: 22,
+        group: "B",
+        nameZh: "釜山鑽石塔（Busan Tower）",
+        nameKo: "부산타워",
+        area: "南浦洞",
+        areaFilter: "南浦/松島/影島/甘川",
+        hours: "每日 10:00–22:00（最後入場 21:30）",
+        note: "龍頭山公園地標觀景塔，俯瞰釜山港景",
+        naverUrl: "https://map.naver.com/v5/search/%EB%B6%80%EC%82%B0%ED%83%80%EC%9B%8C"
+      },
+      {
+        id: 23,
+        group: "B",
+        nameZh: "釜山電影體驗博物館",
+        nameKo: "부산영화체험박물관",
+        area: "南浦洞",
+        areaFilter: "南浦/松島/影島/甘川",
+        hours: "依館方公告為準",
+        note: "電影特效、配音與歷史互動展館",
+        naverUrl: "https://map.naver.com/v5/search/%EB%B6%80%EC%82%B0%EC%98%81%ED%99%94%EC%B2%B4%ED%97%98%EB%B0%95%EB%AC%BC%EA%B4%80"
+      },
+      {
+        id: 24,
+        group: "B",
+        nameZh: "ARTE MUSEUM 釜山",
+        nameKo: "아르떼뮤지엄 부산",
+        area: "影島",
+        areaFilter: "南浦/松島/影島/甘川",
+        hours: "每日 10:00–20:00（最後入場 19:00）",
+        note: "韓國最大規模沉浸式光影藝術展館",
+        naverUrl: "https://map.naver.com/v5/search/%EC%95%84%EB%A5%B4%EB%96%BC%EB%AE%A4%EC%A7%80%EC%97%84%20%EB%B6%80%EC%82%B0"
+      },
+      {
+        id: 25,
+        group: "B",
+        nameZh: "國立海洋博物館",
+        nameKo: "국립해양박물관",
+        area: "影島",
+        areaFilter: "南浦/松島/影島/甘川",
+        hours: "依館方與 4D 劇場場次公告為準",
+        note: "海洋生態與船舶文化展館（含指定 4D 劇場體驗）",
+        naverUrl: "https://map.naver.com/v5/search/%EA%B5%AD%EB%A6%BD%ED%95%B4%EC%96%91%EB%B0%95%EB%AC%BC%EA%B4%80"
+      },
+      {
+        id: 26,
+        group: "B",
+        nameZh: "甘川洞文化村／韓服租借",
+        nameKo: "감천문화마을",
+        area: "甘川洞",
+        areaFilter: "南浦/松島/影島/甘川",
+        hours: "依各合作店家營業時間為準",
+        note: "甘川浪漫韓服、哲秀與英熙、Ibgogage 等（依官網名單）",
+        naverUrl: "https://map.naver.com/v5/search/%EA%B0%90%EC%B2%9C%EB%AC%B8%ED%99%94%EB%A7%88%EC%9D%84"
+      },
+      {
+        id: 27,
+        group: "B",
+        nameZh: "洛東江生態探訪船",
+        nameKo: "낙동강생태탐방선",
+        area: "沙下區",
+        areaFilter: "南浦/松島/影島/甘川",
+        hours: "依航班時段與天候公告為準",
+        note: "洛東江河口濕地生態遊船",
+        naverUrl: "https://map.naver.com/v5/search/%EB%82%99%EB%8F%99%EA%B0%95%EC%83%9D%ED%83%9C%ED%83%90%EB%B0%A9%EC%84%A0"
+      }
+    ];
+
+    // =========================================================
+    // 2. 必備 App 資料（5 款）
+    // =========================================================
+    const appsData = [
+      {
+        name: "NAVER Maps",
+        badge: "全員必裝",
+        badgeType: "must",
+        iconBg: "bg-[#03C75A] text-white",
+        iconText: "N",
+        desc: "韓國最準導航與地圖！在韓國 Google Maps 步行與大眾運輸導航受限，務必改用 NAVER Map 查地鐵、公車即時到站與步行路線。",
+        tip: "支援繁體中文介面，搜尋地點時直接貼上本手冊的「韓文名稱」精準度最高。",
+        playUrl: "https://play.google.com/store/apps/details?id=com.nhn.android.nmap",
+        iosKeyword: "NAVER Map"
+      },
+      {
+        name: "Papago",
+        badge: "全員必裝",
+        badgeType: "must",
+        iconBg: "bg-sky-500 text-white",
+        iconText: "🦜",
+        desc: "NAVER 推出的 AI 翻譯神器，支援「拍照即時翻譯菜單／看板」、語音對話與文字翻譯，韓翻中語意比一般翻譯更貼近在地用法。",
+        tip: "在餐廳點餐、逛 Olive Young 美妝藥局看成分說明時，開相機拍照翻譯超方便。",
+        playUrl: "https://play.google.com/store/apps/details?id=com.naver.labs.translator",
+        iosKeyword: "Papago"
+      },
+      {
+        name: "韓巢韓國地鐵",
+        badge: "全員必裝",
+        badgeType: "must",
+        iconBg: "bg-blue-600 text-white",
+        iconText: "🚇",
+        desc: "專為華語旅客設計的全中文地鐵路線查詢，可輕鬆查詢釜山地鐵轉乘路線、票價、車程時間與出口資訊，並支援離線地鐵圖。",
+        tip: "適合快速看懂釜山地鐵 1～4 號線轉乘站與上下車方向。",
+        playUrl: "https://play.google.com/store/apps/details?id=com.hanchao.subway&hl=zh",
+        iosKeyword: "韓巢韓國地鐵"
+      },
+      {
+        name: "CATCHTABLE (Global)",
+        badge: "美食排隊選裝",
+        badgeType: "optional",
+        iconBg: "bg-red-600 text-white",
+        iconText: "C",
+        subLabel: "GLOBAL",
+        desc: "韓國人氣餐廳訂位與遠端排隊神器！免韓國手機門號，使用 Email 即可線上預約名店或遠端抽號碼牌候位，省去現場苦等時間。",
+        tip: "務必下載紅底白字「GLOBAL」國際版，才有繁體中文介面且支援海外帳號註冊。",
+        playUrl: "https://play.google.com/store/apps/details?id=kr.co.catchtable.global.catchtable_global&hl=zh",
+        iosKeyword: "CATCHTABLE"
+      },
+      {
+        name: "LoungeKey",
+        badge: "信用卡貴賓室選裝",
+        badgeType: "optional",
+        iconBg: "bg-slate-800 text-emerald-400",
+        iconText: "LK",
+        desc: "機場貴賓室通行證，若持有合作銀行信用卡並符合免費機場貴賓室資格，可透過此 App 查詢合作貴賓室位置並出示電子憑證入場。",
+        tip: "需先依發卡銀行規定註冊並綁定符合資格的信用卡，無相關信用卡權益者可略過。",
+        playUrl: "https://play.google.com/store/apps/details?id=com.loungekey.android&hl=zh",
+        iosKeyword: "LoungeKey"
+      }
+    ];
+
+    // =========================================================
+    // 3. 推薦順路路線資料（3 條經典路線）
+    // =========================================================
+    const routesData = [
+      {
+        title: "🏖️ 海雲台輕鬆度假路線",
+        tag: "離飯店最近・慢活首選",
+        headerGradient: "from-sky-600 to-teal-600",
+        dotColor: "bg-sky-500",
+        lineColor: "border-sky-200",
+        summary: "適合想睡到自然醒、沿著海雲台海岸散步看海、下午登高看風景、晚上泡湯汗蒸幕放鬆的同仁。",
+        stops: [
+          {
+            step: "第 1 站",
+            nameZh: "海雲台藍線公園海岸列車（尾浦站出發）",
+            nameKo: "해운대블루라인파크",
+            naverUrl: "https://map.naver.com/v5/search/%ED%95%B4%EC%9A%B4%EB%8C%80%EB%B8%94%EB%A3%A8%EB%9D%BC%EC%9D%B8%ED%8C%8C%ED%81%AC"
+          },
+          {
+            step: "第 2 站",
+            nameZh: "BUSAN X the SKY 展望台（海雲台海邊）",
+            nameKo: "부산엑스더스카이",
+            naverUrl: "https://map.naver.com/v5/search/%EB%B6%80%EC%82%B0%EC%97%91%EC%8A%A4%EB%8D%94%EC%8A%A4%EC%B9%B4%EC%9D%B4"
+          },
+          {
+            step: "第 3 站",
+            nameZh: "SPA LAND Centum City 或 Club D Oasis 汗蒸幕",
+            nameKo: "스파랜드센텀시티",
+            naverUrl: "https://map.naver.com/v5/search/%EC%8A%A4%ED%8C%8C%EB%9E%9C%EB%93%9C%EC%84%BC%ED%85%80%EC%8B%9C%ED%8B%B0"
+          }
+        ]
+      },
+      {
+        title: "🎢 機張樂園刺激路線",
+        tag: "東釜山玩樂放電・順遊海畔寺廟",
+        headerGradient: "from-indigo-600 to-purple-600",
+        dotColor: "bg-purple-500",
+        lineColor: "border-purple-200",
+        summary: "釜山樂天世界與斜坡滑車就在正對面，強烈建議排在同一天一起玩，傍晚還可以順道去海東龍宮寺看海！",
+        stops: [
+          {
+            step: "第 1 站",
+            nameZh: "釜山樂天世界冒險樂園",
+            nameKo: "롯데월드어드벤처부산",
+            naverUrl: "https://map.naver.com/v5/search/%EB%A1%AF%EB%8D%B0%EC%9B%94%EB%93%9C%EC%96%B4%EB%93%9C%EB%B2%A4%EC%B2%98%EB%B6%80%EC%82%B0"
+          },
+          {
+            step: "第 2 站",
+            nameZh: "Skyline Luge 釜山斜坡滑車",
+            nameKo: "스카이라인루지부산",
+            naverUrl: "https://map.naver.com/v5/search/%EC%8A%A4%EC%B9%B4%EC%9D%B4%EB%9D%BC%EC%9D%B8%EB%A3%A8%EC%A7%80%EB%B6%80%EC%82%B0"
+          },
+          {
+            step: "第 3 站",
+            nameZh: "海東龍宮寺（免費參觀海邊寺廟）",
+            nameKo: "해동용궁사",
+            naverUrl: "https://map.naver.com/v5/search/%ED%95%B4%EB%8F%99%EC%9A%A9%EA%B6%81%EC%82%B0"
+          }
+        ]
+      },
+      {
+        title: "🚡 南浦洞＋松島經典路線",
+        tag: "釜山必拍打卡・逛街美食全包",
+        headerGradient: "from-amber-500 to-orange-600",
+        dotColor: "bg-orange-500",
+        lineColor: "border-orange-200",
+        summary: "第一次來釜山必走的經典西南側路線，甘川洞文化村階梯與坡道較多，記得穿好走的運動鞋。",
+        stops: [
+          {
+            step: "第 1 站",
+            nameZh: "松島海上纜車 ＆ 松島龍宮雲橋",
+            nameKo: "부산 송도해상케이블카",
+            naverUrl: "https://map.naver.com/v5/search/%EB%B6%80%EC%82%B0%20%EC%86%A1%EB%8F%84%ED%95%B4%EC%83%81%EC%BC%80%EC%9D%B4%EB%B8%94%EC%B9%B4"
+          },
+          {
+            step: "第 2 站",
+            nameZh: "甘川洞文化村（韓服體驗／小王子拍照）",
+            nameKo: "감천문화마을",
+            naverUrl: "https://map.naver.com/v5/search/%EA%B0%90%EC%B2%9C%EB%AC%B8%ED%99%94%EB%A7%88%EC%9D%84"
+          },
+          {
+            step: "第 3 站",
+            nameZh: "釜山鑽石塔 ＆ 南浦洞／BIFF 廣場逛街",
+            nameKo: "부산타워",
+            naverUrl: "https://map.naver.com/v5/search/%EB%B6%80%EC%82%B0%ED%83%80%EC%9B%8C"
+          }
+        ]
+      }
+    ];
+
+    // =========================================================
+    // 4. 狀態變數與通用工具函式
+    // =========================================================
+    const passAreas = ["全部區域", "海雲台", "機張", "西面", "南浦/松島/影島/甘川"];
+    let currentPassGroup = "ALL";
+    let currentPassArea = "全部區域";
+    let currentPassSearch = "";
+    let toastTimeout = null;
+
+    // 複製文字到剪貼簿（使用 execCommand 確保 iFrame 與行動裝置完全相容）
+    function copyText(text, customNotice) {
+      try {
+        const textArea = document.createElement("textarea");
+        textArea.value = text;
+        textArea.style.position = "fixed";
+        textArea.style.left = "-9999px";
+        textArea.style.top = "0";
+        document.body.appendChild(textArea);
+        textArea.focus();
+        textArea.select();
+        const copied = document.execCommand("copy");
+        document.body.removeChild(textArea);
+
+        if (copied) {
+          showToast(customNotice || `已複製韓文名稱！(${text})`);
+        } else if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => {
+            showToast(customNotice || `已複製韓文名稱！(${text})`);
+          });
+        }
+      } catch (e) {
+        showToast("請長按文字進行手動複製");
+      }
+    }
+
+    // 顯示底部 Toast 提示
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      const toastMsg = document.getElementById("toast-message");
+      toastMsg.textContent = msg;
+
+      toast.classList.remove("opacity-0", "translate-y-3");
+      toast.classList.add("opacity-100", "translate-y-0");
+
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove("opacity-100", "translate-y-0");
+        toast.classList.add("opacity-0", "translate-y-3");
+      }, 2400);
+    }
+
+    // =========================================================
+    // 5. 頂部 4 大分頁切換（含平滑捲動至頂部）
+    // =========================================================
+    function switchTab(tabId) {
+      // 隱藏所有分頁
+      document.querySelectorAll(".tab-panel").forEach(panel => {
+        panel.classList.add("hidden");
+        panel.classList.remove("tab-panel-active");
+      });
+
+      // 顯示目標分頁
+      const activePanel = document.getElementById(`panel-${tabId}`);
+      if (activePanel) {
+        activePanel.classList.remove("hidden");
+        activePanel.classList.add("tab-panel-active");
+      }
+
+      // 更新按鈕樣式
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        const isTarget = btn.id === `tab-btn-${tabId}`;
+        btn.setAttribute("aria-selected", isTarget ? "true" : "false");
+        if (isTarget) {
+          btn.className = "tab-btn shrink-0 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer bg-[#0284c7] text-white shadow-sm";
+        } else {
+          btn.className = "tab-btn shrink-0 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer text-slate-600 hover:bg-slate-100";
+        }
+      });
+
+      // 手機版切換分頁時平滑捲動到導覽列頂部，方便立即閱讀
+      const navEl = document.getElementById("sticky-nav");
+      if (navEl) {
+        const navTop = navEl.offsetTop;
+        if (window.scrollY > navTop) {
+          window.scrollTo({ top: navTop, behavior: "smooth" });
+        }
+      }
+    }
+
+    // =========================================================
+    // 6. Tab 1: FAQ 分類篩選邏輯
+    // =========================================================
+    function filterFaq(category) {
+      // 更新膠囊樣式
+      document.querySelectorAll(".faq-cat-btn").forEach(btn => {
+        const isMatch = btn.getAttribute("data-faq-cat") === category;
+        if (isMatch) {
+          btn.className = "faq-cat-btn shrink-0 px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold bg-slate-900 text-white shadow-xs transition cursor-pointer";
+        } else {
+          btn.className = "faq-cat-btn shrink-0 px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition cursor-pointer";
+        }
+      });
+
+      // 顯示或隱藏對應卡片
+      document.querySelectorAll(".faq-card").forEach(card => {
+        const itemCat = card.getAttribute("data-faq-item");
+        if (category === "all" || itemCat === category) {
+          card.classList.remove("hidden");
+        } else {
+          card.classList.add("hidden");
+        }
+      });
+    }
+
+    // =========================================================
+    // 7. Tab 2: Visit Busan Pass 景點渲染與篩選邏輯
+    // =========================================================
+    function renderPassAreaPills() {
+      const container = document.getElementById("pass-area-pills");
+      container.innerHTML = passAreas.map(area => {
+        const active = area === currentPassArea;
+        const style = active
+          ? "bg-sky-600 text-white border-sky-600 shadow-2xs"
+          : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100";
+        return `
+          <button onclick="setPassArea('${area}')"
+                  class="px-3 py-1.5 rounded-xl text-xs font-bold border transition cursor-pointer ${style}">
+            ${area}
+          </button>
+        `;
+      }).join("");
+    }
+
+    function setPassGroup(group) {
+      currentPassGroup = group;
+      document.querySelectorAll(".pass-group-btn").forEach(btn => {
+        const g = btn.getAttribute("data-pass-group");
+        if (g === group) {
+          if (group === "ALL") btn.className = "pass-group-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer bg-slate-900 text-white shadow-xs";
+          else if (group === "A") btn.className = "pass-group-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer bg-purple-600 text-white shadow-xs";
+          else btn.className = "pass-group-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer bg-blue-600 text-white shadow-xs";
+        } else {
+          if (g === "ALL") btn.className = "pass-group-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200";
+          else if (g === "A") btn.className = "pass-group-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer bg-purple-50 text-purple-700 border border-purple-200 hover:bg-purple-100";
+          else btn.className = "pass-group-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100";
+        }
+      });
+      renderPassAttractions();
+    }
+
+    function setPassArea(area) {
+      currentPassArea = area;
+      renderPassAreaPills();
+      renderPassAttractions();
+    }
+
+    function resetPassFilters() {
+      currentPassGroup = "ALL";
+      currentPassArea = "全部區域";
+      currentPassSearch = "";
+      document.getElementById("pass-search-input").value = "";
+      setPassGroup("ALL");
+      renderPassAreaPills();
+      renderPassAttractions();
+    }
+
+    function renderPassAttractions() {
+      const grid = document.getElementById("pass-grid");
+      const emptyBox = document.getElementById("pass-empty");
+      const countSpan = document.getElementById("pass-count");
+      const clearBtn = document.getElementById("pass-clear-btn");
+
+      const hasFilter = currentPassGroup !== "ALL" || currentPassArea !== "全部區域" || currentPassSearch.trim() !== "";
+      clearBtn.classList.toggle("hidden", !hasFilter);
+
+      const kw = currentPassSearch.trim().toLowerCase();
+      const filtered = attractionsData.filter(item => {
+        const matchGroup = currentPassGroup === "ALL" || item.group === currentPassGroup;
+        const matchArea = currentPassArea === "全部區域" || item.areaFilter === currentPassArea;
+        const matchKw = !kw ||
+          item.nameZh.toLowerCase().includes(kw) ||
+          item.nameKo.toLowerCase().includes(kw) ||
+          item.area.toLowerCase().includes(kw) ||
+          item.note.toLowerCase().includes(kw);
+        return matchGroup && matchArea && matchKw;
+      });
+
+      countSpan.textContent = filtered.length;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = "";
+        emptyBox.classList.remove("hidden");
+        return;
+      }
+
+      emptyBox.classList.add("hidden");
+
+      grid.innerHTML = filtered.map(item => {
+        const isA = item.group === "A";
+        const badgeHtml = isA
+          ? `<span class="inline-flex items-center gap-1 bg-purple-100 text-purple-800 text-xs font-bold px-2.5 py-1 rounded-lg">🟣 紫色 Group A</span>`
+          : `<span class="inline-flex items-center gap-1 bg-blue-100 text-blue-800 text-xs font-bold px-2.5 py-1 rounded-lg">🔵 藍色 Group B</span>`;
+
+        const safeKo = item.nameKo.replace(/'/g, "\\'");
+
+        return `
+          <article class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+            <div>
+              <!-- 頂部標籤 -->
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                ${badgeHtml}
+                <span class="inline-flex items-center gap-1 bg-slate-100 text-slate-700 text-xs font-bold px-2.5 py-1 rounded-lg">
+                  📍 ${item.area}
+                </span>
+              </div>
+
+              <!-- 中文標題 -->
+              <h3 class="text-lg font-bold text-slate-900 leading-snug mb-2">
+                ${item.nameZh}
+              </h3>
+
+              <!-- 韓文名稱＋一鍵複製 -->
+              <div class="flex items-center justify-between gap-2 bg-slate-50 border border-slate-200/90 rounded-xl px-3 py-2 mb-3.5">
+                <span class="text-sm font-bold text-slate-700 tracking-wide select-all">${item.nameKo}</span>
+                <button
+                  onclick="copyText('${safeKo}')"
+                  class="no-print shrink-0 inline-flex items-center gap-1 bg-white hover:bg-sky-50 active:bg-sky-100 text-sky-700 border border-sky-200 text-xs font-bold px-3 py-1.5 rounded-lg shadow-2xs transition cursor-pointer"
+                >
+                  📋 複製韓文
+                </button>
+              </div>
+
+              <!-- 營業時間與特色 -->
+              <div class="space-y-2 text-xs sm:text-sm text-slate-600 mb-4">
+                <div class="flex items-start gap-2">
+                  <span class="shrink-0 mt-0.5">🕒</span>
+                  <div>
+                    <span class="font-bold text-slate-700">營業時間：</span>
+                    <span>${item.hours}</span>
+                  </div>
+                </div>
+                <div class="flex items-start gap-2">
+                  <span class="shrink-0 mt-0.5">✨</span>
+                  <div>
+                    <span class="font-bold text-slate-700">特色備註：</span>
+                    <span>${item.note}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 底部雙按鈕 -->
+            <div class="no-print pt-3 border-t border-slate-100 grid grid-cols-2 gap-2.5">
+              <a href="https://www.visitbusanpass.com/attractions" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center justify-center gap-1 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-bold py-2.5 px-3 rounded-xl transition">
+                <span>🌐 官網總覽</span>
+              </a>
+              <a href="${item.naverUrl}" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center justify-center gap-1 bg-[#03C75A] hover:bg-[#02b350] active:bg-[#029e46] text-white text-xs sm:text-sm font-bold py-2.5 px-3 rounded-xl shadow-2xs transition">
+                <span>📍 NAVER Map</span>
+              </a>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    // =========================================================
+    // 8. Tab 3: 必裝 App 懶人包渲染
+    // =========================================================
+    function renderApps() {
+      const container = document.getElementById("apps-grid");
+      container.innerHTML = appsData.map(app => {
+        const badgeStyle = app.badgeType === "must"
+          ? "bg-rose-50 text-rose-700 border-rose-200"
+          : "bg-slate-100 text-slate-600 border-slate-200";
+
+        const subBadge = app.subLabel
+          ? `<span class="block text-[9px] font-extrabold tracking-tighter leading-none mt-0.5">${app.subLabel}</span>`
+          : "";
+
+        return `
+          <article class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-3 mb-3.5">
+                <div class="w-12 h-12 rounded-2xl ${app.iconBg} flex flex-col items-center justify-center font-extrabold text-xl shadow-xs shrink-0">
+                  <span>${app.iconText}</span>
+                  ${subBadge}
+                </div>
+                <div>
+                  <h3 class="font-bold text-slate-900 text-base leading-tight">${app.name}</h3>
+                  <span class="inline-block mt-1 text-xs font-bold px-2.5 py-0.5 rounded-full border ${badgeStyle}">
+                    ${app.badge}
+                  </span>
+                </div>
+              </div>
+
+              <p class="text-sm text-slate-600 leading-relaxed mb-3.5">${app.desc}</p>
+
+              <div class="bg-busan-warm border border-amber-200/70 rounded-xl p-3 text-xs text-slate-700 leading-relaxed mb-4">
+                <span class="font-bold text-amber-800">💡 實用提醒：</span>${app.tip}
+              </div>
+            </div>
+
+            <div class="no-print pt-3 border-t border-slate-100 flex flex-col sm:flex-row gap-2">
+              <a href="${app.playUrl}" target="_blank" rel="noopener noreferrer"
+                 class="flex-1 inline-flex items-center justify-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold py-2.5 px-3 rounded-xl transition">
+                <span>▶ Google Play</span>
+              </a>
+              <button onclick="copyText('${app.iosKeyword}', '已複製 iOS 搜尋關鍵字：${app.iosKeyword}')"
+                 class="flex-1 inline-flex items-center justify-center gap-1.5 bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold py-2.5 px-3 rounded-xl transition cursor-pointer">
+                <span>🍎 複製 iOS 關鍵字</span>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    // =========================================================
+    // 9. Tab 4: 推薦順路路線渲染
+    // =========================================================
+    function renderRoutes() {
+      const container = document.getElementById("routes-grid");
+      container.innerHTML = routesData.map(route => {
+        const stopsHtml = route.stops.map(stop => {
+          const safeKo = stop.nameKo.replace(/'/g, "\\'");
+          return `
+            <li class="pl-4 relative">
+              <span class="absolute -left-[9px] top-1 w-4 h-4 rounded-full ${route.dotColor} border-2 border-white shadow-2xs"></span>
+              <div class="text-xs font-bold text-slate-400">${stop.step}</div>
+              <div class="font-bold text-slate-900 text-sm mt-0.5">${stop.nameZh}</div>
+              <div class="flex flex-wrap items-center gap-1.5 mt-1.5">
+                <code class="text-xs bg-slate-100 border border-slate-200 px-2 py-0.5 rounded-md text-slate-700 font-semibold">${stop.nameKo}</code>
+                <button onclick="copyText('${safeKo}')" class="no-print text-xs bg-sky-50 hover:bg-sky-100 text-sky-700 font-bold px-2 py-0.5 rounded-md border border-sky-200 transition cursor-pointer">
+                  📋 複製
+                </button>
+                <a href="${stop.naverUrl}" target="_blank" rel="noopener noreferrer" class="no-print text-xs bg-[#03C75A] hover:bg-[#02b350] text-white font-bold px-2 py-0.5 rounded-md transition">
+                  📍 地圖
+                </a>
+              </div>
+            </li>
+          `;
+        }).join("");
+
+        return `
+          <article class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+            <div class="bg-gradient-to-r ${route.headerGradient} text-white p-5">
+              <span class="inline-block bg-white/20 text-xs font-bold px-2.5 py-0.5 rounded-full mb-1.5">${route.tag}</span>
+              <h3 class="text-lg font-bold">${route.title}</h3>
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between space-y-5">
+              <ol class="border-l-2 ${route.lineColor} ml-2 space-y-4">
+                ${stopsHtml}
+              </ol>
+              <div class="pt-3.5 border-t border-slate-100 text-xs text-slate-600 leading-relaxed bg-slate-50/70 p-3 rounded-xl">
+                ✨ ${route.summary}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    // =========================================================
+    // 10. 初始化綁定
+    // =========================================================
+    document.getElementById("pass-search-input").addEventListener("input", (e) => {
+      currentPassSearch = e.target.value;
+      renderPassAttractions();
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      renderPassAreaPills();
+      renderPassAttractions();
+      renderApps();
+      renderRoutes();
+    });
+  </script>
+</body>
+</html>

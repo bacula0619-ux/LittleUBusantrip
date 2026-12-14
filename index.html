@@ -185,6 +185,28 @@
       margin-bottom: 6px;
     }
 
+    /* Exchange Box */
+    .exchange-item {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 11px 12px;
+      margin-top: 10px;
+    }
+
+    .exchange-title {
+      font-weight: 800;
+      font-size: 14.5px;
+      color: #0f172a;
+      margin-bottom: 4px;
+    }
+
+    .exchange-desc {
+      font-size: 13px;
+      color: #475569;
+      margin-bottom: 8px;
+    }
+
     /* Checklist Styles */
     .progress-bar-wrap {
       background: #e2e8f0;
@@ -532,7 +554,7 @@
         <div class="progress-bar-wrap">
           <div class="progress-bar-fill" id="progressFill"></div>
         </div>
-        <div style="font-size:12.5px; color:var(--muted);" id="progressText">已完成 0 / 24 項（進度會自動保存在您的手機瀏覽器中）</div>
+        <div style="font-size:12.5px; color:var(--muted);" id="progressText">已完成 0 / 22 項（進度會自動保存在您的手機瀏覽器中）</div>
       </div>
 
       <div class="card">
@@ -546,9 +568,9 @@
 
       <div class="card">
         <h2>🛂 2. 重要證件與金融支付</h2>
-        <label class="check-item"><input type="checkbox" data-id="p6"><span><strong>護照正本</strong>（效期需 6 個月以上，逛街退稅也需出示正本）<span class="tag-must">必帶</span></span></label>
+        <label class="check-item"><input type="checkbox" data-id="p6"><span><strong>護照正本</strong>（效期需 6 個月以上，換錢與逛街退稅皆需出示正本）<span class="tag-must">必帶</span></span></label>
         <label class="check-item"><input type="checkbox" data-id="p7"><span><strong>海外高回饋實體信用卡</strong>（建議 Visa / Mastercard，韓國刷卡極普及）<span class="tag-must">必帶</span></span></label>
-        <label class="check-item"><input type="checkbox" data-id="p8"><span><strong>少量韓元現金</strong>（用於 T-money 交通卡儲值、市場小吃或路邊攤）</span></label>
+        <label class="check-item"><input type="checkbox" data-id="p8"><span><strong>新台幣千元大鈔／少量韓元現金</strong>（用於 T-money 儲值、市場小吃或海雲台換錢所兌換）</span></label>
         <label class="check-item"><input type="checkbox" data-id="p9"><span><strong>T-money 交通卡</strong>（搭乘釜山地鐵、公車與超商小額付款）</span></label>
         <label class="check-item"><input type="checkbox" data-id="p10"><span>護照影本／電子檔備份、海雲台住宿飯店英文名稱與地址截圖</span></label>
       </div>
@@ -591,7 +613,6 @@
         <div class="diagram-box">
           <svg viewBox="0 0 560 190" xmlns="http://www.w3.org/2000/svg">
             <rect width="560" height="190" rx="12" fill="#ffffff"/>
-            <!-- Left: Korean Recessed Socket -->
             <text x="140" y="26" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="middle">韓國 220V 內凹圓形插座</text>
             <circle cx="140" cy="96" r="52" fill="#e2e8f0" stroke="#64748b" stroke-width="3"/>
             <circle cx="140" cy="96" r="42" fill="#cbd5e1" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 2"/>
@@ -601,7 +622,6 @@
             <rect x="135" y="132" width="10" height="6" rx="2" fill="#64748b"/>
             <text x="140" y="170" font-size="12" fill="#475569" text-anchor="middle">插座有約 1.5cm 圓形凹槽</text>
 
-            <!-- Right Top: Correct Round Plug -->
             <rect x="295" y="22" width="245" height="66" rx="10" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
             <circle cx="332" cy="55" r="20" fill="#ffffff" stroke="#059669" stroke-width="2.5"/>
             <circle cx="325" cy="55" r="3.5" fill="#059669"/>
@@ -609,7 +629,6 @@
             <text x="364" y="49" font-size="13" font-weight="bold" fill="#065f46">✅ 韓國專用圓柱轉接頭</text>
             <text x="364" y="68" font-size="11.5" fill="#047857">圓形外殼可完整伸入凹槽通電</text>
 
-            <!-- Right Bottom: Wrong Square Universal Adapter -->
             <rect x="295" y="102" width="245" height="66" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
             <rect x="314" y="117" width="36" height="36" rx="4" fill="#ffffff" stroke="#dc2626" stroke-width="2.5"/>
             <circle cx="325" cy="135" r="3.5" fill="#dc2626"/>
@@ -622,7 +641,51 @@
       </div>
 
       <div class="card">
-        <h2>🪥 2. 飯店減塑政策與個人備品</h2>
+        <h2>💱 2. 海雲台換錢攻略與刷卡建議（免特地跑南浦洞）</h2>
+        <ul>
+          <li><strong>刷卡最划算、現金換少量即可</strong>：韓國餐廳、超商、百貨、Olive Young 與計程車幾乎全支援刷卡（建議刷海外回饋 2.5% 以上信用卡）；韓元現金只需準備<strong>每人約台幣 2,000～3,000 元等值</strong>，用於 T-money 儲值與傳統市場小吃。</li>
+          <li><strong>帶「新台幣千元大鈔」或「100 元美金」去換</strong>：直接帶台幣千元鈔到海雲台當地換錢所就能兌換，匯率遠勝台灣銀行與機場櫃檯（<strong>務必攜帶護照正本</strong>）。</li>
+        </ul>
+
+        <div class="exchange-item">
+          <div class="exchange-title">🥇 首選：MONEYBOX 海雲台店（人工櫃檯＋24H 自助機）</div>
+          <div class="exchange-desc">海雲台口碑最佳、匯率透明的連鎖換錢所，位於海雲台海水浴場旁 Sea Cloud Hotel 商場 1 樓 107 號（櫃檯約 09:00–19:00，建議白天前往）。</div>
+          <div class="korean-row" style="margin-bottom:8px;">
+            <span class="korean-text">머니박스 해운대점</span>
+            <button class="copy-btn" onclick="copyText('머니박스 해운대점')">複製韓文</button>
+          </div>
+          <div class="action-links">
+            <a class="btn-link btn-naver" href="https://map.naver.com/v5/search/%EB%A8%B8%EB%8B%88%EB%B0%95%EC%8A%A4%20%ED%95%B4%EC%9A%B4%EB%8C%80%EC%A0%90" target="_blank" rel="noopener">開啟 NAVER Map 導航</a>
+          </div>
+        </div>
+
+        <div class="exchange-item">
+          <div class="exchange-title">🥈 地鐵站順路：海雲台站 ENTO 換錢所（엔토 환전소）</div>
+          <div class="exchange-desc">位於海雲台地鐵站旁 Citadines 大樓（부산 해운대구 해운대로 620），搭地鐵進出時可順路兌換。</div>
+          <div class="korean-row" style="margin-bottom:8px;">
+            <span class="korean-text">엔토 환전소</span>
+            <button class="copy-btn" onclick="copyText('엔토 환전소')">複製韓文</button>
+          </div>
+          <div class="action-links">
+            <a class="btn-link btn-naver" href="https://map.naver.com/v5/search/%EC%97%94%ED%86%A0%20%ED%99%98%EC%A0%84%EC%86%8C" target="_blank" rel="noopener">開啟 NAVER Map 導航</a>
+          </div>
+        </div>
+
+        <div class="exchange-item">
+          <div class="exchange-title">🌙 夜間備案：海雲台 24H 自助換匯機（WOW Exchange / DOZN）</div>
+          <div class="exchange-desc">若晚上 7 點後人工櫃檯已打烊，可至 <strong>Olive Young 海雲台中央店（10:00–23:00）</strong> 1 樓賣場內，或海雲台站 3/5 號出口周邊超商尋找自助換匯機（需掃描護照正本）。</div>
+          <div class="korean-row" style="margin-bottom:8px;">
+            <span class="korean-text">올리브영 해운대중앙점</span>
+            <button class="copy-btn" onclick="copyText('올리브영 해운대중앙점')">複製韓文</button>
+          </div>
+          <div class="action-links">
+            <a class="btn-link btn-naver" href="https://map.naver.com/v5/search/%EC%98%AC%EB%A6%AC%EB%B8%8C%EC%98%81%20%ED%95%B4%EC%9A%B4%EB%8C%80%EC%A4%91%EC%95%99%EC%A0%90" target="_blank" rel="noopener">開啟 NAVER Map 導航</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>🪥 3. 飯店減塑政策與個人備品</h2>
         <ul>
           <li><strong>不提供一次性備品</strong>：依韓國《資源節約與再循環促進法》規範，飯店與公寓式酒店全面停止免費提供一次性牙刷、牙膏、刮鬍刀，多數亦無提供洗面乳。</li>
           <li><strong>大瓶裝沐浴用品</strong>：浴室通常僅壁掛大瓶裝洗髮精與沐浴乳，其餘個人清潔保養品請務必自備。</li>
@@ -630,7 +693,7 @@
       </div>
 
       <div class="card">
-        <h2>🚌 3. 釜山搭車刷卡與乘車禮儀</h2>
+        <h2>🚌 4. 釜山搭車刷卡與乘車禮儀</h2>
         <ul>
           <li><strong>上下車都要刷 T-money 卡</strong>：搭乘釜山地鐵與公車時，<strong>上車刷一次、下車也要再刷一次</strong>！下車忘記刷卡除了會被扣最高段車資，也無法享有 30 分鐘內轉乘優惠。</li>
           <li><strong>公車提前按鈴</strong>：釜山公車行駛節奏較快，站牌無人招手、車上無人按鈴會直接過站不停，快到站時請提早按下車鈴並扶穩。</li>
@@ -645,7 +708,7 @@
             <text x="93" y="50" font-size="14" font-weight="bold" fill="#0369a1" text-anchor="middle">1️⃣ 前門上車刷卡</text>
             <text x="93" y="72" font-size="12" fill="#0284c7" text-anchor="middle">嗶一聲感應扣款</text>
 
-            <path d="M 178 57 L 202 57" stroke="#64748b" stroke-width="2.5" marker-end="url(#arrow)"/>
+            <path d="M 178 57 L 202 57" stroke="#64748b" stroke-width="2.5"/>
             <rect x="208" y="22" width="144" height="70" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
             <text x="280" y="50" font-size="14" font-weight="bold" fill="#334155" text-anchor="middle">2️⃣ 快到站先按鈴</text>
             <text x="280" y="72" font-size="12" fill="#64748b" text-anchor="middle">抓緊扶手準備下車</text>
@@ -660,7 +723,7 @@
       </div>
 
       <div class="card">
-        <h2>🌤️ 4. 5 月中下旬海雲台天氣與穿搭</h2>
+        <h2>🌤️ 5. 5 月中下旬海雲台天氣與穿搭</h2>
         <ul>
           <li><strong>日夜溫差與海風</strong>：5 月中下旬釜山白天溫暖舒適（約 <strong>20°C–24°C</strong>），但我們住在海雲台海邊，<strong>早晚與海風吹拂時體感偏涼（約 14°C–17°C）</strong>。</li>
           <li><strong>洋蔥式穿法</strong>：白天短袖或薄長袖，隨身備一件防風薄外套或針織衫最剛好。</li>
@@ -684,7 +747,7 @@
       </div>
 
       <div class="card">
-        <h2>🍽️ 5. 飲食文化、退稅與飛行安全</h2>
+        <h2>🍽️ 6. 飲食文化、退稅與飛行安全</h2>
         <ul>
           <li><strong>餐廳低消與點餐</strong>：烤肉店、部隊鍋、辣炒雞排等主食類餐廳通常規定<strong>「同品項至少點 2 人份起跳」</strong>，自由行建議 2～4 人一組覓食最好點餐；咖啡廳幾乎都規定<strong>每人至少點一杯飲料（1인 1음료）</strong>。</li>
           <li><strong>餐具與冰水自助</strong>：平價食堂的冰水、扁筷、長湯匙與衛生紙多放在桌邊抽屜或自助區，小菜吃完可請店員免費續加。</li>
@@ -697,7 +760,7 @@
     <!-- ==================== 3. Visit Busan Pass 合作景點 ==================== -->
     <section id="sec-pass" class="section">
       <div class="alert-box">
-        <strong>🎟️ 使用小叮嚀：</strong>Pass 僅供景點入場／換票，<strong>需儲值後才能刷地鐵公車</strong>。點選下方「複製韓文」按鈕，可直接貼進 NAVER Map 搜尋最精準！
+        <strong>🎟️ 使用小叮嚀：</strong>Pass 電子版僅供景點入場／換票，<strong>無法直接刷地鐵公車</strong>（搭車請用 T-money 卡）。點選下方「複製韓文」按鈕，可直接貼進 NAVER Map 搜尋最精準！
       </div>
 
       <div class="filter-bar" id="spotFilters">
@@ -716,7 +779,7 @@
     <!-- ==================== 4. 必裝 App 懶人包 ==================== -->
     <section id="sec-apps" class="section">
       <div class="alert-box">
-        <strong>📱 行前下載建議：</strong>出發前請先在台灣下載好 <strong>NAVER Maps、Papago、韓巢韓國地鐵</strong>（全員必裝），想訂排隊名店或多人分攤搭計程車可加裝 <strong>CATCHTABLE Global</strong> 與 <strong>Uber</strong>。
+        <strong>📱 行前下載建議：</strong>出發前請先在台灣下載好 <strong>NAVER Maps、Papago、韓巢韓國地鐵</strong>（全員必裝），想訂排隊名店或多人分攤搭計程車可加裝 <strong>Uber</strong> 與 <strong>CATCHTABLE Global</strong>。
       </div>
 
       <!-- 1. NAVER Maps -->
